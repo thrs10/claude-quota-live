@@ -7,6 +7,10 @@ modèle, et **combien il te reste de quota** avant d'être bloqué.
 
 *Image de démonstration : le projet et les chiffres sont inventés.*
 
+> **L'idée ne part pas de zéro.** Cette barre prend la suite de
+> [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
+> de Tyler Gallenbeck. Voir [Origine du projet](#origine-du-projet).
+
 - **Les vrais chiffres** : ceux que Claude Code envoie lui-même, rien n'est estimé.
 - **Rien à régler** : aucune limite n'est écrite dans le script, il suit ton abonnement.
 - **Rien ne sort de ta machine** : la barre ne se connecte à aucun service.
@@ -22,6 +26,7 @@ modèle, et **combien il te reste de quota** avant d'être bloqué.
 - [Mises à jour](#mises-à-jour)
 - [En cas de souci](#en-cas-de-souci)
 - [Désinstaller](#désinstaller)
+- [Origine du projet](#origine-du-projet)
 
 ---
 
@@ -160,6 +165,23 @@ bash ~/.claude-quota-live/maj.sh
 1. Lance `crontab -e` et retire les deux lignes qui finissent par `# claude-quota-live`.
 2. Retire la clé `statusLine` de `~/.claude/settings.json`.
 3. Supprime le dossier `~/.claude-quota-live`.
+
+## Origine du projet
+
+L'idée d'afficher les quotas dans la barre de Claude Code vient de
+[claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
+de Tyler Gallenbeck. Merci pour le point de départ.
+
+Sa dernière mise à jour date de mai 2026. Depuis, Claude Code fournit
+lui-même les vrais quotas à la barre. `claude-quota-live` en est donc une **version
+réécrite et tenue à jour** :
+
+| | claude-code-limit-tracker | claude-quota-live |
+|---|---|---|
+| D'où viennent les chiffres | Estimés à partir des fichiers de session | Envoyés par Claude Code |
+| Limites de l'abonnement | Dans un fichier à tenir à jour | Aucune à connaître |
+
+Ce n'est pas un fork au sens de GitHub : le code a été entièrement réécrit.
 
 ---
 
