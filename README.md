@@ -1,5 +1,7 @@
 # claude-quota-live
 
+[🇬🇧 English version](#english-version)
+
 Une barre en bas de Claude Code qui montre, en direct, où tu travailles, avec quel
 modèle, et **combien il te reste de quota** avant d'être bloqué.
 
@@ -195,3 +197,182 @@ Ce n'est pas un fork au sens de GitHub : aucun code de l'original n'est repris.
 ---
 
 Projet indépendant, sans lien avec Anthropic.
+
+---
+
+# English version
+
+[🇫🇷 Version française](#claude-quota-live)
+
+A status line at the bottom of Claude Code that shows, live, where you are working, which
+model you are using, and **how much quota you have left** before you get blocked.
+
+![Preview of the status line in Claude Code](docs/apercu.svg)
+
+*Demo picture: the project and the numbers are made up. The bar itself is in French;
+every item is explained [below](#reading-the-bar).*
+
+> **I was inspired by
+> [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker)
+> by Tyler Gallenbeck.** I rewrote everything with Claude Code and brought it up to date.
+>
+> The original tool: <https://github.com/TylerGallenbeck/claude-code-limit-tracker>
+>
+> See [Where this project comes from](#where-this-project-comes-from).
+
+- **Real numbers**: the ones Claude Code sends, nothing is estimated.
+- **Nothing to configure**: no limit is written in the script, it follows your plan.
+- **Nothing leaves your machine**: the bar does not connect to any service.
+- **Updates itself** (Linux), and refuses a broken version.
+- **Lightweight**: a single Python file, no dependencies.
+
+## Contents
+
+- [Install on Linux](#install-on-linux)
+- [Install on Mac or Windows](#install-on-mac-or-windows)
+- [Reading the bar](#reading-the-bar)
+- [How it works](#how-it-works)
+- [Updates](#updates)
+- [Troubleshooting](#troubleshooting)
+- [Uninstall](#uninstall)
+- [Where this project comes from](#where-this-project-comes-from)
+
+## Install on Linux
+
+You need `git`, `python3`, `cron` and Claude Code. On Debian or Ubuntu:
+
+```bash
+sudo apt install git python3 cron
+```
+
+Then, **as the user who runs Claude** (no sudo needed):
+
+1. Copy the repository address: green **Code** button at the top of this page, HTTPS tab.
+2. Run this, replacing `ADDRESS` with what you just copied:
+
+```bash
+git clone ADDRESS ~/.claude-quota-live && bash ~/.claude-quota-live/installer.sh
+```
+
+3. Restart Claude Code: the bar appears at the bottom of the screen.
+
+The installer (its messages are in French; `TERMINE` means it is done, `ARRET` means it
+stopped and tells you why):
+
+- copies the bar into `~/.claude/`;
+- adds the `statusLine` key to `~/.claude/settings.json`, leaving your other settings
+  alone, after making a backup. If you already had a status line, it is replaced;
+- adds two cron jobs for updates.
+
+You can safely run it again.
+
+## Install on Mac or Windows
+
+The bar is the same, but the installer is made for Linux. Clone the repository, then add
+this key to `.claude/settings.json` in your home folder, using the real path of the clone.
+
+Mac:
+
+```json
+"statusLine": { "type": "command", "command": "python3 /PATH/TO/CLONE/claude-status-line.py" }
+```
+
+Windows:
+
+```json
+"statusLine": { "type": "command", "command": "python -X utf8 C:/PATH/TO/CLONE/claude-status-line.py" }
+```
+
+On Windows, `-X utf8` is required: without it, the bar may stay empty because of the
+emoji. To update: `git pull` in the clone.
+
+## Reading the bar
+
+The numbers refer to the picture above.
+
+| # | Example | Meaning |
+|---|---|---|
+| 1 | `claude-status-line` | Name of the bar |
+| 2 | `📁 mon-projet` | Folder Claude is working in |
+| 3 | `🌿 main` | Git branch, if there is one |
+| 4 | `🤖 Opus 5.5` | Model in use right now |
+| 5 | `💬 ctx 15%` | How full the conversation is. Near 100%, Claude summarizes and may forget details |
+| 6 | `⚡ 5 h 67% (RAZ 1h58)` | 5-hour quota used, and time left before it resets (`RAZ` = reset) |
+| 7 | `📅 7 j 91% (RAZ 20h08)` | Weekly quota used (`7 j` = 7 days), and time left before it resets |
+
+If Claude Code sends other quotas one day, they show up on their own at the end.
+
+Colors: **green** below 60%, **orange** from 60 to 84%, **red** from 85%.
+
+## How it works
+
+Claude Code sends the script a small packet of information (model, folder, quotas), the
+script turns it into one colored line, and Claude Code displays it.
+
+The last packet received is kept in `~/.claude/claude-status-line-payload.json`, so you
+can check the numbers. It contains information about your session (your working folder,
+for example): **look at what is inside before sharing it**.
+
+Folder, branch and model names are cleaned before display: a malicious repository cannot
+slip hidden codes into your terminal.
+
+Try it with made-up numbers:
+
+```bash
+echo '{"model":{"display_name":"Opus 5.5"},"workspace":{"current_dir":"/tmp/my-project"},"context_window":{"used_percentage":15},"rate_limits":{"five_hour":{"used_percentage":67},"seven_day":{"used_percentage":91}}}' | python3 ~/.claude/claude-status-line.py
+```
+
+## Updates
+
+On Linux, they run when the machine starts and every night at 04:20.
+
+- A new version is tested before it is adopted. If it is broken, the old bar stays.
+- The previous version is kept in `~/.claude/claude-status-line.py.precedent`.
+- Log: `~/.claude/claude-status-line-maj.log`.
+
+Update right now:
+
+```bash
+bash ~/.claude-quota-live/maj.sh
+```
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| No bar | Restart Claude Code, then try the test command above |
+| `quota : tape /usage` | "Type /usage": the quotas have not arrived yet (session just started, or a plan without quotas) |
+| Squares instead of emoji | Your terminal font has no emoji: change the font or the terminal |
+| The bar no longer updates | Check the end of `~/.claude/claude-status-line-maj.log` |
+
+## Uninstall
+
+1. Run `crontab -e` and remove the two lines ending with `# claude-quota-live`.
+2. Remove the `statusLine` key from `~/.claude/settings.json`.
+3. Delete the `~/.claude-quota-live` folder.
+
+## Where this project comes from
+
+I was inspired by
+[claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker)
+by Tyler Gallenbeck: the idea of showing quotas in the Claude Code status line comes from
+there. Thank you for the starting point.
+
+The original tool: <https://github.com/TylerGallenbeck/claude-code-limit-tracker>
+
+I used that tool, but its last update was in May 2026 and its numbers were no longer
+accurate for me. **So I rewrote everything with Claude Code**, Anthropic's coding
+assistant, and I keep this version up to date.
+
+What changed:
+
+| | claude-code-limit-tracker | claude-quota-live |
+|---|---|---|
+| Where the numbers come from | Estimated from session files | Sent by Claude Code |
+| Plan limits | In a file to keep up to date | None to know |
+
+This is not a fork in the GitHub sense: no code from the original is reused.
+
+---
+
+Independent project, not affiliated with Anthropic.
