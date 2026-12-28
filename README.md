@@ -10,6 +10,9 @@ modèle, et **combien il te reste de quota** avant d'être bloqué.
 > **Je me suis inspiré de
 > [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
 > de Tyler Gallenbeck.** J'ai tout réécrit avec Claude Code et je l'ai mis à jour.
+>
+> Son outil : <https://github.com/TylerGallenbeck/claude-code-limit-tracker>
+>
 > Voir [Origine du projet](#origine-du-projet).
 
 - **Les vrais chiffres** : ceux que Claude Code envoie lui-même, rien n'est estimé.
@@ -173,6 +176,8 @@ Je me suis inspiré de
 [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
 de Tyler Gallenbeck : l'idée d'afficher les quotas dans la barre de Claude Code vient de
 là. Merci pour le point de départ.
+
+Son outil : <https://github.com/TylerGallenbeck/claude-code-limit-tracker>
 
 J'utilisais cet outil, mais sa dernière mise à jour date de mai 2026 et ses chiffres
 n'étaient plus justes chez moi. **J'ai donc tout réécrit avec Claude Code**, l'assistant
