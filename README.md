@@ -7,9 +7,10 @@ modèle, et **combien il te reste de quota** avant d'être bloqué.
 
 *Image de démonstration : le projet et les chiffres sont inventés.*
 
-> **L'idée ne part pas de zéro.** Cette barre prend la suite de
+> **Je me suis inspiré de
 > [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
-> de Tyler Gallenbeck. Voir [Origine du projet](#origine-du-projet).
+> de Tyler Gallenbeck.** J'ai tout réécrit avec Claude Code et je l'ai mis à jour.
+> Voir [Origine du projet](#origine-du-projet).
 
 - **Les vrais chiffres** : ceux que Claude Code envoie lui-même, rien n'est estimé.
 - **Rien à régler** : aucune limite n'est écrite dans le script, il suit ton abonnement.
@@ -168,20 +169,23 @@ bash ~/.claude-quota-live/maj.sh
 
 ## Origine du projet
 
-L'idée d'afficher les quotas dans la barre de Claude Code vient de
+Je me suis inspiré de
 [claude-code-limit-tracker](https://github.com/TylerGallenbeck/claude-code-limit-tracker),
-de Tyler Gallenbeck. Merci pour le point de départ.
+de Tyler Gallenbeck : l'idée d'afficher les quotas dans la barre de Claude Code vient de
+là. Merci pour le point de départ.
 
-Sa dernière mise à jour date de mai 2026. Depuis, Claude Code fournit
-lui-même les vrais quotas à la barre. `claude-quota-live` en est donc une **version
-réécrite et tenue à jour** :
+J'utilisais cet outil, mais sa dernière mise à jour date de mai 2026 et ses chiffres
+n'étaient plus justes chez moi. **J'ai donc tout réécrit avec Claude Code**, l'assistant
+de programmation d'Anthropic, et je tiens cette version à jour.
+
+Ce qui a changé :
 
 | | claude-code-limit-tracker | claude-quota-live |
 |---|---|---|
 | D'où viennent les chiffres | Estimés à partir des fichiers de session | Envoyés par Claude Code |
 | Limites de l'abonnement | Dans un fichier à tenir à jour | Aucune à connaître |
 
-Ce n'est pas un fork au sens de GitHub : le code a été entièrement réécrit.
+Ce n'est pas un fork au sens de GitHub : aucun code de l'original n'est repris.
 
 ---
 
